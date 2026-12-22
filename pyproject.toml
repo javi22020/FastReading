@@ -1,0 +1,124 @@
+[project]
+name = "fastreading"
+version = "3.0.0"
+description = "Lectura palabra a palabra para facilitar y acelerar la lectura"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "javi22020" }]
+# Código MIT; las fuentes incluidas son OFL-1.1 (Andika, Atkinson Hyperlegible, Lexend, OpenDyslexic)
+# y Apache-2.0 (Roboto).
+license = "MIT AND OFL-1.1 AND Apache-2.0"
+# Lista explícita: Briefcase no admite comodines en license-files.
+license-files = [
+    "LICENSE",
+    "src/fastreading/resources/fonts/licencias/OFL-Andika.txt",
+    "src/fastreading/resources/fonts/licencias/OFL-AtkinsonHyperlegible.txt",
+    "src/fastreading/resources/fonts/licencias/OFL-Lexend.txt",
+    "src/fastreading/resources/fonts/licencias/OFL-OpenDyslexic.txt",
+    "src/fastreading/resources/fonts/licencias/Apache-2.0-Roboto.txt",
+]
+dependencies = [
+    # Fijada a 6.12.x: cada versión menor puede subir el macOS mínimo (ver min_os_version).
+    "PySide6-Essentials~=6.12.0",
+    "platformdirs>=4",
+]
+
+[project.urls]
+Homepage = "https://github.com/javi22020/FastReading"
+Issues = "https://github.com/javi22020/FastReading/issues"
+
+# gui-scripts: en Windows no abre una consola junto a la ventana.
+[project.gui-scripts]
+fastreading = "fastreading.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-qt>=4.4", "ruff>=0.8", "briefcase==0.4.7"]
+
+[build-system]
+requires = ["setuptools>=77"]  # Necesario para `license` en formato SPDX (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+fastreading = ["resources/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Textos en español con caracteres «» y —
+
+# ---------------------------------------------------------------------------
+# Briefcase: instaladores para Windows (.msi), macOS (.dmg) y Linux (.deb/.rpm).
+# Versión, descripción, licencia, autor, URL y dependencias se leen de [project].
+# ---------------------------------------------------------------------------
+[tool.briefcase]
+project_name = "FastReading"
+bundle = "io.github.javi22020"
+
+[tool.briefcase.app.fastreading]
+formal_name = "FastReading"
+long_description = """FastReading muestra un texto palabra a palabra a la velocidad que elijas.
+Pensado para personas con distintas capacidades o niños con dificultades de lectura.
+Incluye fuentes pensadas para facilitar la lectura, temas claro, oscuro y crema, y espaciado ajustable."""
+icon = "src/fastreading/resources/icons/fastreading"
+sources = ["src/fastreading"]
+# Partes de PySide6 que la app no usa (herramientas, QML, cabeceras, stubs).
+cleanup_paths = [
+    "**/PySide6/include",
+    "**/PySide6/doc",
+    "**/PySide6/glue",
+    "**/PySide6/typesystems",
+    "**/PySide6/scripts",
+    "**/PySide6/Qt/qml",
+    "**/PySide6/**/*.pyi",
+    "**/PySide6/assistant*",
+    "**/PySide6/Assistant*",
+    "**/PySide6/designer*",
+    "**/PySide6/Designer*",
+    "**/PySide6/linguist*",
+    "**/PySide6/Linguist*",
+    "**/PySide6/lrelease*",
+    "**/PySide6/lupdate*",
+    "**/PySide6/qmlformat*",
+    "**/PySide6/qmllint*",
+    "**/PySide6/qmlls*",
+    "**/PySide6/Qt/plugins/designer",
+    "**/PySide6/Qt/plugins/qmltooling",
+]
+
+[tool.briefcase.app.fastreading.macOS]
+universal_build = true
+# Las ruedas de PySide6 6.12 son macosx_14_0: Briefcase rechaza ruedas más nuevas que este mínimo.
+min_os_version = "14.0"
+requires = ["std-nslog~=2.0.0"]
+
+[tool.briefcase.app.fastreading.linux.system.debian]
+system_requires = []
+system_runtime_requires = [
+    "libgl1",
+    "libqt6dbus6",
+    "libqt6gui6",
+    "libxcb-cursor0",
+    "libxcb-icccm4",
+    "libxcb-keysyms1",
+    "libxcb-shape0",
+    "libxkbcommon-x11-0",
+]
+
+[tool.briefcase.app.fastreading.linux.system.rhel]
+system_requires = []
+system_runtime_requires = ["qt6-qtbase-gui"]
+
+[tool.briefcase.app.fastreading.linux.system.suse]
+system_requires = []
+system_runtime_requires = ["libgthread-2_0-0", "libQt6Gui6"]
+
+[tool.briefcase.app.fastreading.linux.system.arch]
+system_requires = []
+system_runtime_requires = ["qt6-base"]

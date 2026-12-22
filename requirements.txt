@@ -1,4 +1,0 @@
-PyYAML
-tkextrafont
-fonttools
-ttkthemes
